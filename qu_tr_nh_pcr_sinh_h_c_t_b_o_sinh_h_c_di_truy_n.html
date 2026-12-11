@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quá Trình PCR — Sinh Học Tế Bào | Sinh Học Di Truyền</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #f0f9ff 0%, #faf5ff 45%, #f0fdf4 100%);
+      color: #0f172a;
+    }
+    .hero-aurora {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.38), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.42), transparent 50%),
+        linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #083344 100%);
+    }
+    .dna-strand {
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-slide {
+      animation: fadeSlide 0.35s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(236, 72, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+    }
+    input[type="range"] {
+      accent-color: #7c3aed;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-200 selection:text-slate-900">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-500 via-indigo-500 to-cyan-400 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i data-lucide="dna" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 via-fuchsia-600 to-cyan-600 bg-clip-text text-transparent">Sinh Học Di Truyền</span>
+            <span class="block text-[11px] font-semibold text-slate-600">Sinh Học Tế Bào · Quá Trình PCR</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold text-slate-600">
+          <a href="#khai-niem" class="px-3 py-2 rounded-lg hover:bg-cyan-50 hover:text-cyan-700 transition-colors">1.i Khái niệm</a>
+          <a href="#qua-trinh" class="px-3 py-2 rounded-lg hover:bg-rose-50 hover:text-rose-700 transition-colors">1.ii Quá trình</a>
+          <a href="#ket-qua" class="px-3 py-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-700 transition-colors">1.iii Kết quả & Ý nghĩa</a>
+          <a href="#phan-loai" class="px-3 py-2 rounded-lg hover:bg-fuchsia-50 hover:text-fuchsia-700 transition-colors">2. Phân loại & Ứng dụng</a>
+          <a href="#on-tap" class="ml-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white hover:from-indigo-500 hover:to-fuchsia-500 shadow-sm transition-all flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Ôn tập
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu điều hướng" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-indigo-50">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-indigo-100 bg-white px-4 py-3 space-y-1 text-sm font-semibold">
+      <a href="#khai-niem" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-cyan-50 text-cyan-800">1.i Khái niệm (Video)</a>
+      <a href="#qua-trinh" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-rose-50 text-rose-800">1.ii Quá trình (Các bước) – Hình ảnh</a>
+      <a href="#ket-qua" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-emerald-50 text-emerald-800">1.iii Kết quả và Ý nghĩa</a>
+      <a href="#phan-loai" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-fuchsia-50 text-fuchsia-800">2. Phân loại (Cơ chế ⇒ Hậu quả) & Ứng dụng</a>
+      <a href="#on-tap" class="mobile-nav-link block px-3 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white">Trắc nghiệm ôn tập</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden hero-aurora text-white">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-cyan-200 text-xs font-bold tracking-wide backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+            <span>MÔN HỌC: SINH HỌC DI TRUYỀN</span>
+            <span class="text-white/40">•</span>
+            <span>BÀI HỌC: SINH HỌC TẾ BÀO</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            Quá Trình <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300">PCR</span>
+            <span class="block text-xl sm:text-2xl font-bold text-indigo-100 mt-2">Phản Ứng Chuỗi Polymerase (Polymerase Chain Reaction)</span>
+          </h1>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Kỹ thuật sinh học phân tử mang tính cách mạng giúp khuếch đại chọn lọc một đoạn DNA mục tiêu từ số lượng cực nhỏ lên hàng tỷ bản sao trong vài giờ, được trình bày đầy đủ theo đúng khung yêu cầu bài học.
+          </p>
+
+          <!-- Checklist Pills Matching BOTH Blocks of the Slide -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <div class="rounded-2xl bg-white/10 border border-cyan-300/30 p-3.5 backdrop-blur-sm space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Phần 1 · Quá trình cốt lõi</div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                <a href="#khai-niem" class="px-2.5 py-1 rounded-lg bg-cyan-400/20 hover:bg-cyan-400/40 text-cyan-100 transition-colors">i. Khái niệm (Video)</a>
+                <a href="#qua-trinh" class="px-2.5 py-1 rounded-lg bg-rose-400/20 hover:bg-rose-400/40 text-rose-100 transition-colors">ii. Quá trình – Hình ảnh</a>
+                <a href="#ket-qua" class="px-2.5 py-1 rounded-lg bg-emerald-400/20 hover:bg-emerald-400/40 text-emerald-100 transition-colors">iii. Kết quả & Ý nghĩa</a>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-fuchsia-300/30 p-3.5 backdrop-blur-sm space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-300">Phần 2 · Mở rộng & Ứng dụng</div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                <a href="#phan-loai-video" class="px-2.5 py-1 rounded-lg bg-fuchsia-400/20 hover:bg-fuchsia-400/40 text-fuchsia-100 transition-colors">i. Khái niệm (Video)</a>
+                <a href="#phan-loai" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/40 text-amber-100 transition-colors">ii. Phân loại & Ví dụ</a>
+                <a href="#ung-dung" class="px-2.5 py-1 rounded-lg bg-violet-400/20 hover:bg-violet-400/40 text-violet-100 transition-colors">iii. Kết quả & Ứng dụng</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-slate-900/75 border border-white/15 p-5 shadow-2xl backdrop-blur-md space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4"></i> Nobel Hóa học 1993
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-semibold">3 Mốc Nhiệt Độ</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-2xl bg-gradient-to-b from-rose-500/25 to-rose-900/30 p-3 border border-rose-400/30">
+                <div class="text-xl sm:text-2xl font-black text-rose-300">95°C</div>
+                <div class="text-[11px] font-semibold text-rose-100 mt-0.5">Biến tính</div>
+              </div>
+              <div class="rounded-2xl bg-gradient-to-b from-cyan-500/25 to-cyan-900/30 p-3 border border-cyan-400/30">
+                <div class="text-xl sm:text-2xl font-black text-cyan-300">55–65°C</div>
+                <div class="text-[11px] font-semibold text-cyan-100 mt-0.5">Gắn mồi</div>
+              </div>
+              <div class="rounded-2xl bg-gradient-to-b from-emerald-500/25 to-emerald-900/30 p-3 border border-emerald-400/30">
+                <div class="text-xl sm:text-2xl font-black text-emerald-300">72°C</div>
+                <div class="text-[11px] font-semibold text-emerald-100 mt-0.5">Kéo dài</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white p-3 overflow-hidden shadow-inner">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Polymerase_chain_reaction-en.svg"
+                alt="Sơ đồ chu trình phản ứng chuỗi Polymerase (PCR)"
+                class="w-full h-36 object-contain cursor-zoom-in hover:scale-[1.02] transition-transform lightbox-trigger"
+                data-caption="Sơ đồ tổng quan 3 bước trong một chu trình PCR: Biến tính (Denaturation), Gắn mồi (Annealing) và Kéo dài (Elongation)."
+                data-credit="Nguồn: Wikimedia Commons (Enzoklop, CC BY-SA 4.0)"
+              />
+            </div>
+            <div class="flex items-center justify-between text-xs text-indigo-100">
+              <span>Công thức: <strong class="text-amber-300 font-mono">N = N₀ × 2ⁿ</strong></span>
+              <span>30 chu kỳ ≈ <strong class="text-emerald-300">1,07 tỷ bản sao</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- =================================================================== -->
+    <!-- PART 1 HEADER BANNER -->
+    <!-- =================================================================== -->
+    <div class="rounded-2xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 p-4 sm:p-5 text-white shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-black text-lg">1</span>
+        <div>
+          <h2 class="font-extrabold text-base sm:text-lg tracking-tight">PHẦN 1: QUÁ TRÌNH PCR CỐT LÕI</h2>
+          <p class="text-xs text-cyan-100">i. Khái niệm (Video) · ii. Quá trình (các bước) – Hình ảnh · iii. Kết quả và ý nghĩa</p>
+        </div>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Bám sát Khung 1 trên Slide</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1.i: KHÁI NIỆM (VIDEO) -->
+    <!-- =================================================================== -->
+    <section id="khai-niem" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-cyan-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-white bg-gradient-to-r from-cyan-500 to-blue-600 px-3.5 py-1 rounded-full mb-2 shadow-sm">Phần 1 · i</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Khái Niệm (Video Minh Họa)</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Tìm hiểu bản chất của kỹ thuật PCR, lịch sử phát minh và xem video trực quan ngay trên website hoặc chuyển hướng thẳng sang YouTube.
+        </p>
+      </div>
+
+      <!-- Dual-Mode YouTube Video Player + Definition Grid -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Video Column -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-3xl bg-slate-900 border-2 border-cyan-500/40 overflow-hidden shadow-xl shadow-cyan-900/10">
+            <!-- Video Switcher Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 border-b border-slate-800">
+              <div class="flex items-center gap-2 text-xs font-bold text-cyan-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                <span>Trình Phát Video Bài Giảng PCR</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-video-idx="0" class="video-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-400 to-blue-400 text-slate-950 transition-colors">
+                  Video 1: Giải thích (Tiếng Việt)
+                </button>
+                <button type="button" data-video-idx="1" class="video-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">
+                  Video 2: Mô phỏng 3D
+                </button>
+              </div>
+            </div>
+
+            <!-- Video Viewport (16:9) -->
+            <div id="videoContainer" class="relative w-full aspect-video bg-slate-950 overflow-hidden">
+              <!-- Poster Mode -->
+              <div id="videoPosterMode" class="relative w-full h-full group">
+                <img
+                  id="videoThumbImg"
+                  src="https://i.ytimg.com/vi/7DAuVpLDJE0/maxresdefault.jpg"
+                  alt="Ảnh bìa video Quá trình PCR"
+                  class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-indigo-950/50 to-slate-950/20"></div>
+
+                <!-- Center Play Action & 2 Clear Choices -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <button
+                    id="bigPlayInlineBtn"
+                    type="button"
+                    aria-label="Phát video trực tiếp trên website"
+                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-400 hover:scale-110 text-white flex items-center justify-center shadow-2xl pulse-ring transition-transform mb-4"
+                  >
+                    <i data-lucide="play" class="w-8 h-8 fill-white ml-1"></i>
+                  </button>
+                  <p id="videoOverlayTitle" class="text-white font-bold text-sm sm:text-base max-w-lg drop-shadow">
+                    Xét nghiệm PCR là gì? PCR được thực hiện như thế nào? | Thư Viện Nhỏ
+                  </p>
+                  <p class="text-xs text-cyan-200 mt-1 mb-4 font-medium">Chọn chế độ phát video bạn muốn:</p>
+
+                  <!-- Dual Option Buttons -->
+                  <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      id="btnPlayOnWeb"
+                      type="button"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all"
+                    >
+                      <i data-lucide="monitor-play" class="w-4 h-4"></i>
+                      1. Chiếu thẳng trên website
+                    </button>
+                    <a
+                      id="btnOpenYoutubeOverlay"
+                      href="https://www.youtube.com/watch?v=7DAuVpLDJE0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all"
+                    >
+                      <i data-lucide="external-link" class="w-4 h-4"></i>
+                      2. Chuyển hướng sang YouTube
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inline Iframe Mode -->
+              <div id="videoIframeMode" class="hidden w-full h-full relative">
+                <iframe
+                  id="youtubeIframe"
+                  class="w-full h-full border-0"
+                  src=""
+                  title="Video bài giảng quá trình PCR"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+
+            <!-- Video Footer Control Bar -->
+            <div class="px-4 py-3 bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="text-slate-200 flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>
+                <span id="videoMetaText">Thời lượng: 5:23 · Kênh: Thư Viện Nhỏ</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  id="btnStopInline"
+                  type="button"
+                  class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition-colors"
+                >
+                  Đóng trình phát
+                </button>
+                <a
+                  id="btnOpenYoutubeBar"
+                  href="https://www.youtube.com/watch?v=7DAuVpLDJE0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 font-bold transition-colors"
+                >
+                  <i data-lucide="youtube" class="w-4 h-4"></i>
+                  Mở trên YouTube
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Definition & History Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl bg-gradient-to-br from-white via-cyan-50/40 to-blue-50/60 border border-cyan-200 p-6 shadow-md space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900">PCR là gì?</h3>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong class="text-blue-900">PCR (Polymerase Chain Reaction — Phản ứng chuỗi Polymerase)</strong> là kỹ thuật sinh học phân tử dùng để <strong class="text-cyan-700">khuếch đại (nhân bản)</strong> chọn lọc một đoạn trình tự DNA mục tiêu trong ống nghiệm (<em>in vitro</em>) mà không cần tế bào sống.
+            </p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Cơ chế mô phỏng lại quá trình tự nhân đôi DNA trong tế bào nhưng sử dụng <strong>máy luân nhiệt (Thermal Cycler)</strong> thay đổi nhiệt độ tuần hoàn qua 3 bước: Biến tính → Gắn mồi → Kéo dài.
+            </p>
+
+            <!-- History & Inventor Real Photo -->
+            <div class="pt-3 border-t border-cyan-200/70 flex items-center gap-4">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Kary_Mullis.jpg"
+                alt="Nhà hóa sinh Kary Mullis"
+                class="w-16 h-20 rounded-xl object-cover border-2 border-amber-300 shadow-sm shrink-0 cursor-zoom-in lightbox-trigger"
+                data-caption="Kary Mullis (1944–2019), nhà hóa sinh người Mỹ phát minh kỹ thuật PCR năm 1983 tại Cetus Corporation và đoạt Giải Nobel Hóa học năm 1993."
+                data-credit="Nguồn: Wikimedia Commons (Dona Mapston, CC BY-SA 3.0)"
+              />
+              <div class="text-xs text-slate-700 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold">Nobel Hóa học 1993</span>
+                <p class="font-bold text-slate-900">Phát minh bởi Kary Mullis (1983)</p>
+                <p class="leading-relaxed">Tự động hóa hoàn toàn nhờ ứng dụng enzyme chịu nhiệt <strong>Taq Polymerase</strong> từ vi khuẩn suối nước nóng <em>Thermus aquaticus</em>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Core Components Interactive Selector -->
+          <div class="rounded-3xl bg-white border border-indigo-200 p-5 shadow-md space-y-3">
+            <h3 class="text-sm font-extrabold text-indigo-950 uppercase tracking-wide flex items-center gap-2">
+              <i data-lucide="flask-conical" class="w-4 h-4 text-fuchsia-600"></i>
+              5 Thành phần thiết yếu trong ống phản ứng PCR
+            </h3>
+            <div class="flex flex-wrap gap-1.5" id="componentTabs">
+              <button type="button" data-comp="0" class="comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm transition-colors">1. DNA khuôn</button>
+              <button type="button" data-comp="1" class="comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors">2. Cặp mồi</button>
+              <button type="button" data-comp="2" class="comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors">3. Taq Polymerase</button>
+              <button type="button" data-comp="3" class="comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors">4. dNTPs</button>
+              <button type="button" data-comp="4" class="comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors">5. Đệm & Mg²⁺</button>
+            </div>
+            <div id="componentDetail" class="rounded-2xl bg-gradient-to-br from-indigo-50/80 to-fuchsia-50/50 border border-indigo-100 p-4 text-sm text-slate-700 fade-slide">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1.ii: QUÁ TRÌNH (CÁC BƯỚC) - HÌNH ẢNH -->
+    <!-- =================================================================== -->
+    <section id="qua-trinh" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-rose-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-white bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 px-3.5 py-1 rounded-full mb-2 shadow-sm">Phần 1 · ii</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Quá Trình (Các Bước) – Hình Ảnh Thực Tế</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Mỗi chu kỳ PCR lặp lại 25–40 lần qua 3 giai đoạn luân nhiệt. Tương tác với bộ mô phỏng phân tử và phóng to các hình ảnh khoa học thực tế.
+        </p>
+      </div>
+
+      <!-- Interactive PCR Thermal Cycler Simulator -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white border border-indigo-500/30 p-5 sm:p-8 shadow-2xl space-y-6">
+        <!-- Simulator Top Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-step="0" class="step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/30 transition-all">
+              Bước 1: Biến tính (95°C)
+            </button>
+            <button type="button" data-step="1" class="step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+              Bước 2: Gắn mồi (55–65°C)
+            </button>
+            <button type="button" data-step="2" class="step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+              Bước 3: Kéo dài (72°C)
+            </button>
+          </div>
+          <button
+            id="btnAutoCycle"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/40 text-fuchsia-200 text-xs sm:text-sm font-bold transition-colors"
+          >
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>Tự động chạy chu trình</span>
+          </button>
+        </div>
+
+        <!-- Simulator Visual Stage + Chart -->
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Molecular Animation -->
+          <div class="lg:col-span-7 rounded-2xl bg-slate-900/90 border border-indigo-400/20 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span id="simBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                  GIAI ĐOẠN 1 / 3
+                </span>
+                <span id="simTempPill" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slate-800 text-amber-300">
+                  94–95°C · 15–30 giây
+                </span>
+              </div>
+              <span class="text-xs text-cyan-300 font-semibold hidden sm:inline">Mô phỏng phân tử DNA</span>
+            </div>
+
+            <!-- Dynamic SVG DNA Diagram -->
+            <div class="w-full overflow-hidden rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+              <svg id="pcrSvg" viewBox="0 0 600 220" class="w-full h-48 sm:h-56" role="img" aria-label="Mô phỏng phân tử DNA trong chu trình PCR">
+                <defs>
+                  <linearGradient id="strandTopGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#22d3ee"/>
+                    <stop offset="100%" stop-color="#c084fc"/>
+                  </linearGradient>
+                  <linearGradient id="strandBotGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f472b6"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Hydrogen Bonds -->
+                <g id="svgHBonds" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4" class="dna-strand" opacity="0.25">
+                  <line x1="90" y1="60" x2="90" y2="160"/>
+                  <line x1="140" y1="60" x2="140" y2="160"/>
+                  <line x1="190" y1="60" x2="190" y2="160"/>
+                  <line x1="240" y1="60" x2="240" y2="160"/>
+                  <line x1="290" y1="60" x2="290" y2="160"/>
+                  <line x1="340" y1="60" x2="340" y2="160"/>
+                  <line x1="390" y1="60" x2="390" y2="160"/>
+                  <line x1="440" y1="60" x2="440" y2="160"/>
+                  <line x1="490" y1="60" x2="490" y2="160"/>
+                </g>
+
+                <!-- Top Template Strand -->
+                <g id="svgTopStrand" class="dna-strand" transform="translate(0, -18)">
+                  <rect x="60" y="62" width="480" height="10" rx="5" fill="url(#strandTopGrad)"/>
+                  <text x="35" y="71" fill="#cbd5e1" font-size="12" font-weight="700">3'</text>
+                  <text x="550" y="71" fill="#cbd5e1" font-size="12" font-weight="700">5'</text>
+                  <text x="235" y="52" fill="#e2e8f0" font-size="11" font-weight="600">Mạch khuôn trên (ssDNA)</text>
+                </g>
+
+                <!-- Bottom Template Strand -->
+                <g id="svgBotStrand" class="dna-strand" transform="translate(0, 18)">
+                  <rect x="60" y="148" width="480" height="10" rx="5" fill="url(#strandBotGrad)"/>
+                  <text x="35" y="157" fill="#cbd5e1" font-size="12" font-weight="700">5'</text>
+                  <text x="550" y="157" fill="#cbd5e1" font-size="12" font-weight="700">3'</text>
+                  <text x="235" y="177" fill="#e2e8f0" font-size="11" font-weight="600">Mạch khuôn dưới (ssDNA)</text>
+                </g>
+
+                <!-- Forward Primer -->
+                <g id="svgPrimerTop" class="dna-strand" opacity="0" transform="translate(0, 0)">
+                  <rect x="85" y="64" width="75" height="9" rx="4" fill="#fbbf24"/>
+                  <text x="85" y="88" fill="#fcd34d" font-size="11" font-weight="700">Mồi xuôi (5'→3')</text>
+                </g>
+
+                <!-- Reverse Primer -->
+                <g id="svgPrimerBot" class="dna-strand" opacity="0" transform="translate(0, 0)">
+                  <rect x="440" y="146" width="75" height="9" rx="4" fill="#fbbf24"/>
+                  <text x="415" y="138" fill="#fcd34d" font-size="11" font-weight="700">Mồi ngược (3'←5')</text>
+                </g>
+
+                <!-- New Synthesized Strands -->
+                <g id="svgExtension" class="dna-strand" opacity="0">
+                  <rect x="160" y="64" width="355" height="9" rx="4" fill="#34d399"/>
+                  <circle cx="515" cy="68" r="14" fill="#22d3ee" stroke="#ecfeff" stroke-width="2"/>
+                  <text x="502" y="72" fill="#083344" font-size="10" font-weight="800">Taq</text>
+
+                  <rect x="85" y="146" width="355" height="9" rx="4" fill="#34d399"/>
+                  <circle cx="85" cy="150" r="14" fill="#22d3ee" stroke="#ecfeff" stroke-width="2"/>
+                  <text x="72" y="154" fill="#083344" font-size="10" font-weight="800">Taq</text>
+                </g>
+
+                <!-- Status Banner -->
+                <text id="svgStatusLabel" x="300" y="114" text-anchor="middle" fill="#fda4af" font-size="13" font-weight="700">
+                  🔥 Nhiệt độ cao 95°C phá vỡ liên kết hydro — Tách thành 2 mạch đơn
+                </text>
+              </svg>
+            </div>
+
+            <!-- Step Explanation Text -->
+            <div id="simStepDesc" class="text-sm text-slate-200 leading-relaxed bg-slate-950/70 rounded-xl p-4 border border-indigo-500/20">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Thermal Profile Chart -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-indigo-400/20 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="thermometer" class="w-4 h-4 text-amber-400"></i>
+                Biểu đồ nhiệt độ 1 chu kỳ PCR
+              </h3>
+              <span class="text-[11px] font-semibold text-cyan-300">25–40 chu kỳ</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="thermalChart"></canvas>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Lưu ý: Trước chu kỳ 1 có bước <strong class="text-rose-300">Biến tính khởi đầu</strong> (95°C, 2–5 phút) và sau chu kỳ cuối có <strong class="text-emerald-300">Kéo dài cuối cùng</strong> (72°C, 5 phút) để hoàn thiện toàn bộ sản phẩm.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Vibrant Color-Coded Step Summary Cards -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-gradient-to-br from-rose-50 via-white to-orange-50 border-2 border-rose-200 p-6 shadow-sm hover:shadow-lg transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold">Bước 1 · Biến tính</span>
+            <span class="font-mono text-base font-black text-rose-600">94–95°C</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-rose-950">Denaturation</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Gia nhiệt hỗn hợp trong <strong>15–30 giây</strong>. Nhiệt độ cao phá vỡ liên kết hydro giữa 2 cặp base bổ sung (A=T, G≡C), tách phân tử DNA mạch kép (dsDNA) thành 2 mạch đơn (ssDNA).
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-cyan-50 via-white to-sky-50 border-2 border-cyan-200 p-6 shadow-sm hover:shadow-lg transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-cyan-600 text-white text-xs font-extrabold">Bước 2 · Gắn mồi (Ủ)</span>
+            <span class="font-mono text-base font-black text-cyan-700">50–65°C</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-cyan-950">Annealing</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Hạ nhiệt độ trong <strong>20–40 giây</strong> (thường bằng T<sub>m</sub> − 5°C). Cặp mồi xuôi và ngược dài 18–30 nucleotide bắt cặp bổ sung đặc hiệu vào hai đầu trình tự DNA mục tiêu, tạo đầu 3'-OH tự do.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-2 border-emerald-200 p-6 shadow-sm hover:shadow-lg transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Bước 3 · Kéo dài</span>
+            <span class="font-mono text-base font-black text-emerald-700">72°C</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-emerald-950">Extension / Elongation</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Nâng nhiệt lên <strong>72°C</strong> (tối ưu cho Taq Polymerase) trong <strong>30–60 giây / 1 kb</strong>. Enzyme gắn các dNTPs (A, T, G, C) vào đầu 3'-OH tổng hợp mạch DNA mới theo chiều <strong>5' → 3'</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Real Internet Scientific Image Gallery -->
+      <div class="space-y-4 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="image" class="w-5 h-5 text-fuchsia-600"></i>
+            Thư viện hình ảnh thực tế từ Internet (Bấm ảnh để phóng to)
+          </h3>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800">Nguồn mở khoa học: Wikimedia Commons</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Image 1 -->
+          <figure class="rounded-2xl bg-white border-2 border-cyan-100 overflow-hidden shadow-sm hover:shadow-lg hover:border-cyan-300 transition-all group flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-cyan-50 to-slate-50 p-3 flex items-center justify-center overflow-hidden">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Polymerase_chain_reaction-en.svg"
+                alt="Sơ đồ 3 giai đoạn của chu trình PCR"
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 cursor-zoom-in lightbox-trigger"
+                data-caption="Sơ đồ khoa học mô tả chi tiết 3 giai đoạn biến tính, gắn mồi và kéo dài trong quá trình khuếch đại DNA bằng PCR."
+                data-credit="Wikimedia Commons · Enzoklop (CC BY-SA 4.0)"
+              />
+            </div>
+            <figcaption class="p-4 border-t border-slate-100 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-extrabold text-sm text-slate-900">Sơ đồ chu trình PCR</h4>
+                <p class="text-xs text-slate-600 mt-1">Minh họa quá trình nhân đôi từ 1 mạch kép thành 2, 4, 8... bản sao qua các chu kỳ.</p>
+              </div>
+              <span class="text-[11px] text-cyan-700 font-bold mt-2 block">Wikimedia Commons</span>
+            </figcaption>
+          </figure>
+
+          <!-- Image 2 -->
+          <figure class="rounded-2xl bg-white border-2 border-indigo-100 overflow-hidden shadow-sm hover:shadow-lg hover:border-indigo-300 transition-all group flex flex-col">
+            <div class="h-44 bg-slate-100 overflow-hidden">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/d/da/PCR_machine.jpg"
+                alt="Máy luân nhiệt PCR thực tế Bio-Rad"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-zoom-in lightbox-trigger"
+                data-caption="Máy luân nhiệt (Thermal Cycler) Bio-Rad DNA Engine dùng để tự động thay đổi nhiệt độ chính xác cho phản ứng PCR."
+                data-credit="Wikimedia Commons · Tinojasontran (Public Domain)"
+              />
+            </div>
+            <figcaption class="p-4 border-t border-slate-100 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-extrabold text-sm text-slate-900">Máy luân nhiệt Thermal Cycler</h4>
+                <p class="text-xs text-slate-600 mt-1">Thiết bị phòng thí nghiệm thực tế tự động kiểm soát nhiệt độ chính xác ±0,1°C.</p>
+              </div>
+              <span class="text-[11px] text-indigo-700 font-bold mt-2 block">Wikimedia Commons</span>
+            </figcaption>
+          </figure>
+
+          <!-- Image 3 -->
+          <figure class="rounded-2xl bg-white border-2 border-fuchsia-100 overflow-hidden shadow-sm hover:shadow-lg hover:border-fuchsia-300 transition-all group flex flex-col">
+            <div class="h-44 bg-slate-900 overflow-hidden">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/e/e6/DNAgel4wiki.png"
+                alt="Điện di trên gel Agarose kiểm tra sản phẩm PCR"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-zoom-in lightbox-trigger"
+                data-caption="Kỹ thuật điện di trên gel agarose giúp kiểm tra kích thước và sự hiện diện của sản phẩm DNA sau khi chạy PCR."
+                data-credit="Wikimedia Commons · Dr d12 (CC BY-SA 3.0)"
+              />
+            </div>
+            <figcaption class="p-4 border-t border-slate-100 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-extrabold text-sm text-slate-900">Băng DNA sau điện di gel</h4>
+                <p class="text-xs text-slate-600 mt-1">Các đoạn DNA sau khuếch đại PCR hiện rõ thành băng sáng dưới đèn UV.</p>
+              </div>
+              <span class="text-[11px] text-fuchsia-700 font-bold mt-2 block">Wikimedia Commons</span>
+            </figcaption>
+          </figure>
+
+          <!-- Image 4 -->
+          <figure class="rounded-2xl bg-white border-2 border-emerald-100 overflow-hidden shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all group flex flex-col">
+            <div class="h-44 bg-emerald-50/40 p-2 flex items-center justify-center overflow-hidden">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Gel_Electrophoresis.svg/1200px-Gel_Electrophoresis.svg.png"
+                alt="Sơ đồ nguyên lý điện di trên gel Agarose kiểm tra sản phẩm PCR"
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300 cursor-zoom-in lightbox-trigger"
+                data-caption="Nguyên lý điện di gel Agarose: các đoạn DNA mang điện tích âm di chuyển về cực dương và phân tách theo kích thước sau khi chạy PCR."
+                data-credit="Wikimedia Commons (CC BY-SA 4.0)"
+              />
+            </div>
+            <figcaption class="p-4 border-t border-slate-100 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-extrabold text-sm text-slate-900">Nguyên lý điện di gel</h4>
+                <p class="text-xs text-slate-600 mt-1">Minh họa cơ chế phân tách các đoạn DNA khuếch đại theo kích thước trong điện trường.</p>
+              </div>
+              <span class="text-[11px] text-emerald-700 font-bold mt-2 block">Wikimedia Commons</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1.iii: KẾT QUẢ VÀ Ý NGHĨA -->
+    <!-- =================================================================== -->
+    <section id="ket-qua" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-emerald-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-white bg-gradient-to-r from-emerald-500 to-teal-600 px-3.5 py-1 rounded-full mb-2 shadow-sm">Phần 1 · iii</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Kết Quả và Ý Nghĩa Sinh Học</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Khám phá sức mạnh khuếch đại theo hàm mũ của PCR và ý nghĩa đột phá đối với sinh học tế bào và di truyền học hiện đại.
+        </p>
+      </div>
+
+      <!-- Interactive Exponential Calculator + Chart -->
+      <div class="rounded-3xl bg-white border-2 border-emerald-200 p-6 sm:p-8 shadow-md">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Kết quả khuếch đại</span>
+              <h3 class="text-xl font-black text-slate-900 mt-1">Tăng trưởng theo hàm mũ: N = N₀ × 2ⁿ</h3>
+              <p class="text-sm text-slate-600 mt-2">
+                Mỗi chu kỳ hoàn chỉnh nhân đôi số lượng đoạn DNA mục tiêu. Kéo thanh trượt để mô phỏng số bản sao tạo thành:
+              </p>
+            </div>
+
+            <!-- Sliders -->
+            <div class="space-y-4 bg-gradient-to-br from-emerald-50 to-cyan-50 rounded-2xl p-4 border border-emerald-200/80">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1.5">
+                  <label for="sliderN0" class="text-slate-700">Số phân tử DNA ban đầu (N₀)</label>
+                  <span id="valN0" class="text-emerald-700 font-mono">1 bản sao</span>
+                </div>
+                <input id="sliderN0" type="range" min="1" max="10" value="1" class="w-full cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1.5">
+                  <label for="sliderCycles" class="text-slate-700">Số chu kỳ luân nhiệt (n)</label>
+                  <span id="valCycles" class="text-violet-700 font-mono">30 chu kỳ</span>
+                </div>
+                <input id="sliderCycles" type="range" min="1" max="40" value="30" class="w-full cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Live Result Readout -->
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-5 space-y-1 shadow-lg">
+              <span class="text-xs text-amber-200 uppercase font-bold tracking-wider">Tổng số bản sao DNA thu được</span>
+              <div id="totalCopiesOut" class="text-2xl sm:text-3xl font-black font-mono text-white break-all">
+                1.073.741.824
+              </div>
+              <p id="totalCopiesShort" class="text-xs text-indigo-100 font-medium">
+                Xấp xỉ 1,07 tỷ bản sao chỉ từ 1 phân tử DNA khuôn ban đầu!
+              </p>
+            </div>
+          </div>
+
+          <!-- Chart Area -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-slate-800">Biểu đồ số lượng bản sao DNA theo chu kỳ</span>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+                <button type="button" id="scaleLinearBtn" class="px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm transition-all">Tuyến tính</button>
+                <button type="button" id="scaleLogBtn" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all">Logarit (log₁₀)</button>
+              </div>
+            </div>
+            <div class="relative h-72">
+              <canvas id="ampChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ý Nghĩa Sinh Học Tế Bào -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 shadow-md space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-base">Nhân bản DNA ngoài tế bào</h3>
+          <p class="text-xs sm:text-sm text-emerald-50 leading-relaxed">
+            Cho phép tạo hàng tỷ bản sao DNA chính xác trong ống nghiệm chỉ mất 1–3 giờ, thay vì phải nuôi cấy tế bào hoặc tách dòng mất nhiều ngày.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-6 shadow-md space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <i data-lucide="crosshair" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-base">Độ nhạy & Đặc hiệu vượt trội</h3>
+          <p class="text-xs sm:text-sm text-blue-50 leading-relaxed">
+            Nhờ cặp mồi chuyên biệt, PCR có thể "tìm kim đáy bể" — chọn lọc đúng 1 đoạn gen đích giữa hàng tỷ cặp base của bộ gen tế bào.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white p-6 shadow-md space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <i data-lucide="atom" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-base">Nền tảng công nghệ di truyền</h3>
+          <p class="text-xs sm:text-sm text-fuchsia-50 leading-relaxed">
+            Là bước tiền đề không thể thiếu cho giải trình tự gen, tạo sinh vật biến đổi gen, nghiên cứu đột biến và y học chính xác hiện đại.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 2 HEADER BANNER (MATCHES SECOND BLOCK OF SLIDE!) -->
+    <!-- =================================================================== -->
+    <div id="phan-loai-video" class="scroll-mt-24 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-amber-500 p-4 sm:p-5 text-white shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-black text-lg">2</span>
+        <div>
+          <h2 class="font-extrabold text-base sm:text-lg tracking-tight">PHẦN 2: MỞ RỘNG CHUYÊN SÂU — PHÂN LOẠI (CƠ CHẾ ⇒ HẬU QUẢ) & ỨNG DỤNG</h2>
+          <p class="text-xs text-fuchsia-100">i. Khái niệm (Video) · ii. Phân loại (cơ chế ⇒ hậu quả) và ví dụ · iii. Kết quả và ứng dụng</p>
+        </div>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Bám sát Khung 2 trên Slide</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2.i: KHÁI NIỆM MỞ RỘNG (VIDEO PCR & RT-PCR) -->
+    <!-- =================================================================== -->
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-fuchsia-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-white bg-gradient-to-r from-fuchsia-500 to-purple-600 px-3.5 py-1 rounded-full mb-2 shadow-sm">Phần 2 · i</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Khái Niệm Mở Rộng (Video PCR & RT-PCR)</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Từ PCR cổ điển, các nhà khoa học đã phát triển nhiều biến thể nhằm mở rộng khả năng phân tích sang RNA, định lượng trực tiếp và phát hiện đột biến điểm.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <!-- Dual-mode Video 2 Player (RT-PCR & PCR) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl bg-slate-900 border-2 border-fuchsia-500/40 overflow-hidden shadow-xl">
+            <div class="px-4 py-3 bg-gradient-to-r from-purple-950 to-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-bold text-fuchsia-300">
+              <span class="flex items-center gap-2"><i data-lucide="video" class="w-4 h-4"></i> Video Chuyên Sâu: PCR & RT-PCR</span>
+              <span class="text-slate-400">Thời lượng: 15:16</span>
+            </div>
+            <div class="relative w-full aspect-video bg-slate-950 overflow-hidden">
+              <!-- Poster Mode -->
+              <div id="video2PosterMode" class="relative w-full h-full group">
+                <img
+                  src="https://i.ytimg.com/vi/FFcFvDAnG84/maxresdefault.jpg"
+                  alt="Video tìm hiểu xét nghiệm PCR và RT-PCR"
+                  class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-purple-950/55 to-slate-950/20"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <button
+                    id="btnPlayVideo2Big"
+                    type="button"
+                    aria-label="Phát video PCR và RT-PCR trên website"
+                    class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-400 to-fuchsia-600 hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-transform mb-3"
+                  >
+                    <i data-lucide="play" class="w-7 h-7 fill-white ml-1"></i>
+                  </button>
+                  <p class="text-white font-bold text-sm sm:text-base max-w-md">Tìm hiểu xét nghiệm PCR và RT-PCR | Dinh-Van Nguyen</p>
+                  <div class="flex flex-wrap items-center justify-center gap-2.5 mt-3">
+                    <button
+                      id="btnPlayVideo2Inline"
+                      type="button"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all"
+                    >
+                      <i data-lucide="monitor-play" class="w-4 h-4"></i>
+                      1. Chiếu thẳng trên website
+                    </button>
+                    <a
+                      href="https://www.youtube.com/watch?v=FFcFvDAnG84"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-fuchsia-600 hover:from-rose-500 hover:to-fuchsia-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all"
+                    >
+                      <i data-lucide="external-link" class="w-4 h-4"></i>
+                      2. Chuyển hướng sang YouTube
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <!-- Inline Iframe Mode -->
+              <div id="video2IframeMode" class="hidden w-full h-full">
+                <iframe
+                  id="youtubeIframe2"
+                  class="w-full h-full border-0"
+                  src=""
+                  title="Video tìm hiểu PCR và RT-PCR"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-slate-900 flex items-center justify-between text-xs">
+              <span class="text-slate-300">Kênh: Dinh-Van Nguyen (Tiếng Việt)</span>
+              <div class="flex items-center gap-2">
+                <button id="btnStopVideo2" type="button" class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Đóng video</button>
+                <a href="https://www.youtube.com/watch?v=FFcFvDAnG84" target="_blank" rel="noopener noreferrer" class="text-rose-400 hover:text-rose-300 font-bold flex items-center gap-1">
+                  <i data-lucide="youtube" class="w-4 h-4"></i> YouTube
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concept Summary Card -->
+        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-fuchsia-50 via-white to-amber-50 border-2 border-fuchsia-200 p-6 shadow-md space-y-4">
+          <h3 class="text-lg font-extrabold text-purple-950 flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-fuchsia-600"></i>
+            Vì sao cần phân loại các kỹ thuật PCR?
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            PCR cổ điển chỉ khuếch đại được khuôn DNA và cần điện di gel sau phản ứng để đọc kết quả định tính (có/không). Trong thực tế y sinh, vật chất di truyền có thể là <strong>RNA virus</strong>, hoặc cần <strong>định lượng chính xác</strong> tải lượng mầm bệnh hay phát hiện <strong>đột biến điểm (SNP)</strong>.
+          </p>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Bên cạnh đó, việc thay đổi cơ chế phản ứng (hoặc sai lệch điều kiện nhiệt độ, ngoại nhiễm) sẽ dẫn tới các <strong>hệ quả kỹ thuật</strong> khác nhau, đòi hỏi lựa chọn đúng biến thể PCR và quy trình kiểm soát chặt chẽ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2.ii: PHÂN LOẠI (CƠ CHẾ => HẬU QUẢ) VÀ VÍ DỤ -->
+    <!-- =================================================================== -->
+    <section id="phan-loai" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-amber-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-white bg-gradient-to-r from-amber-500 to-orange-600 px-3.5 py-1 rounded-full mb-2 shadow-sm">Phần 2 · ii</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Phân Loại (Cơ Chế ⇒ Hậu Quả) và Ví Dụ</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Trình bày rõ ràng theo chuỗi logic <strong>Cơ chế ⇒ Hậu quả / Hệ quả ⇒ Ví dụ thực tế</strong> cho cả biến thể kỹ thuật PCR và các sai lệch thường gặp.
+        </p>
+      </div>
+
+      <!-- Interactive PCR Variants Tabs (Preserved & Enhanced with Mechanism => Outcome => Example) -->
+      <div class="rounded-3xl bg-white border-2 border-purple-200 p-6 sm:p-8 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-extrabold text-purple-950 flex items-center gap-2">
+            <i data-lucide="git-branch" class="w-5 h-5 text-purple-600"></i>
+            A. Phân loại các biến thể kỹ thuật PCR (Cơ chế ⇒ Hệ quả ⇒ Ví dụ)
+          </h3>
+          <div class="flex flex-wrap gap-2" id="variantTabs">
+            <button type="button" data-var="classic" class="var-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm transition-colors">PCR Cổ điển</button>
+            <button type="button" data-var="rtpcr" class="var-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 transition-colors">RT-PCR</button>
+            <button type="button" data-var="qpcr" class="var-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 transition-colors">Real-time PCR (qPCR)</button>
+            <button type="button" data-var="arms" class="var-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 transition-colors">ARMS-PCR</button>
+          </div>
+        </div>
+
+        <div id="variantContent" class="rounded-2xl bg-gradient-to-br from-purple-50/70 via-white to-fuchsia-50/60 border border-purple-200/80 p-5 text-sm text-slate-700 fade-slide">
+          <!-- Populated by JS with Mechanism => Consequence/Effect => Example -->
+        </div>
+      </div>
+
+      <!-- B. Phân loại sai lệch trong quá trình PCR (Cơ chế => Hậu quả => Ví dụ) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+          B. Các sai lệch thường gặp trong PCR (Cơ chế ⇒ Hậu quả & Ví dụ)
+        </h3>
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Error 1 -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-200 p-5 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold">1. Bắt cặp không đặc hiệu</span>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-700">
+              <p><strong class="text-amber-800">Cơ chế:</strong> Nhiệt độ gắn mồi quá thấp, thừa nồng độ mồi (&gt; 0,5 µM) hoặc dư ion Mg²⁺ (&gt; 3,0 mM).</p>
+              <p><strong class="text-rose-700">⇒ Hậu quả:</strong> Mồi bám nhầm vào vùng không phải gen đích hoặc tự bắt cặp chéo tạo <em>primer-dimer</em>, làm giảm hiệu suất khuếch đại.</p>
+              <p><strong class="text-indigo-700">Ví dụ:</strong> Khi điện di gel xuất hiện nhiều băng phụ sai kích thước; khắc phục bằng tăng nhiệt độ gắn mồi hoặc dùng <em>Hot-start Taq</em>.</p>
+            </div>
+          </div>
+
+          <!-- Error 2 -->
+          <div class="rounded-2xl bg-gradient-to-br from-rose-50 via-white to-pink-50 border-2 border-rose-200 p-5 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold">2. Ngoại nhiễm DNA tạp</span>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-700">
+              <p><strong class="text-rose-800">Cơ chế:</strong> Độ nhạy PCR cực cao nên chỉ một lượng nhỏ DNA không sạch (lẫn protein, RNA hoặc sản phẩm PCR cũ) lọt vào ống phản ứng.</p>
+              <p><strong class="text-rose-700">⇒ Hậu quả:</strong> DNA ngoại lai cũng bị khuếch đại theo cấp số nhân, dẫn đến kết quả dương tính giả hoặc băng mờ không rõ ràng.</p>
+              <p><strong class="text-indigo-700">Ví dụ:</strong> Sai lệch kết quả chẩn đoán mầm bệnh lâm sàng; khắc phục bằng thao tác vô trùng và luôn chạy mẫu chứng âm.</p>
+            </div>
+          </div>
+
+          <!-- Error 3 -->
+          <div class="rounded-2xl bg-gradient-to-br from-violet-50 via-white to-indigo-50 border-2 border-violet-200 p-5 shadow-sm space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-extrabold">3. Lỗi sao chép của Taq</span>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-700">
+              <p><strong class="text-violet-800">Cơ chế:</strong> Enzyme Taq Polymerase tiêu chuẩn thiếu hoạt tính exonuclease 3'→5' (không có khả năng tự sửa sai khi lắp nhầm nucleotide).</p>
+              <p><strong class="text-rose-700">⇒ Hậu quả:</strong> Phát sinh đột biến điểm ngẫu nhiên trên một tỷ lệ sản phẩm DNA mới tạo thành sau nhiều chu kỳ.</p>
+              <p><strong class="text-indigo-700">Ví dụ:</strong> Ảnh hưởng đến tách dòng gen cần trình tự chính xác tuyệt đối; khắc phục bằng dùng enzyme chịu nhiệt có hoạt tính sửa sai.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2.iii: KẾT QUẢ VÀ ỨNG DỤNG -->
+    <!-- =================================================================== -->
+    <section id="ung-dung" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-indigo-200 pb-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-white bg-gradient-to-r from-indigo-600 to-cyan-500 px-3.5 py-1 rounded-full mb-2 shadow-sm">Phần 2 · iii</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Kết Quả và Ứng Dụng Thực Tiễn</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Tổng hợp kết quả đầu ra của các dòng kỹ thuật PCR, 4 lĩnh vực ứng dụng trọng tâm cùng ưu điểm và hạn chế cần ghi nhớ.
+        </p>
+      </div>
+
+      <!-- 4 Colorful Application Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-3xl bg-gradient-to-br from-rose-50 via-white to-pink-50 border-2 border-rose-200 p-5 shadow-sm hover:shadow-md transition-all space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-rose-950">Y học & Chẩn đoán</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            "Tiêu chuẩn vàng" phát hiện sớm virus, vi khuẩn (SARS-CoV-2, Lao, HPV, Dengue), tầm soát dị tật tiền sinh sản (NIPT) và chẩn đoán đột biến gen ung thư.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-violet-50 border-2 border-indigo-200 p-5 shadow-sm hover:shadow-md transition-all space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="fingerprint" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-indigo-950">Pháp y & Huyết thống</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Phân tích dấu vết DNA cực nhỏ tại hiện trường theo chuẩn CODIS, xác định danh tính và xét nghiệm huyết thống gia đình đạt độ chính xác tới 99,9999%.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-lime-50 border-2 border-emerald-200 p-5 shadow-sm hover:shadow-md transition-all space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="sprout" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-emerald-950">Nông nghiệp & Thực phẩm</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Kiểm tra sinh vật biến đổi gen (GMO) theo ISO 21570, phát hiện nhanh vi khuẩn gây ngộ độc thực phẩm (<em>Salmonella</em>, <em>E. coli</em> O157:H7) theo ISO 20838.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-br from-cyan-50 via-white to-sky-50 border-2 border-cyan-200 p-5 shadow-sm hover:shadow-md transition-all space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="microscope" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-cyan-950">Môi trường & Nghiên cứu</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Giám sát vi sinh vật trong nước thải, phát hiện gen kháng kháng sinh (ARG) trong hệ sinh thái, tách dòng gen và nghiên cứu khảo cổ học phân tử.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pros & Cons Colorful Comparison -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-2 border-emerald-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-extrabold text-emerald-900 flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+            Ưu điểm nổi bật của kỹ thuật PCR
+          </h3>
+          <ul class="list-disc list-inside text-slate-700 space-y-1.5 text-sm">
+            <li><strong>Độ nhạy rất cao:</strong> Phát hiện được virus, vi khuẩn hiện diện với số lượng cực nhỏ.</li>
+            <li><strong>Tốc độ nhanh:</strong> Cho kết quả trong vài giờ, nhanh hơn nhiều so với nuôi cấy truyền thống.</li>
+            <li><strong>Đặc hiệu & tiết kiệm mẫu:</strong> Chỉ cần lượng DNA đầu vào rất ít, khuếch đại chính xác gen mục tiêu.</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-rose-50 border-2 border-amber-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600"></i>
+            Hạn chế cần kiểm soát
+          </h3>
+          <ul class="list-disc list-inside text-slate-700 space-y-1.5 text-sm">
+            <li><strong>Cần biết trước trình tự:</strong> Phải nắm rõ hai đầu đoạn gen mục tiêu để thiết kế cặp mồi phù hợp.</li>
+            <li><strong>Dễ bị ngoại nhiễm:</strong> Một lượng nhỏ DNA tạp nhiễm cũng có thể gây dương tính giả.</li>
+            <li><strong>Giới hạn sửa sai:</strong> Taq Polymerase thông thường có thể phát sinh lỗi nhỏ trên sản phẩm dài.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION IV: TRẮC NGHIỆM ÔN TẬP NHANH -->
+    <!-- =================================================================== -->
+    <section id="on-tap" class="scroll-mt-24">
+      <div class="rounded-3xl hero-aurora text-white p-6 sm:p-10 shadow-2xl space-y-6 border border-white/15">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Kiểm tra kiến thức</span>
+            <h2 class="text-2xl font-black mt-1">Trắc Nghiệm Ôn Tập Nhanh (5 Câu)</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-sm font-extrabold">
+              Điểm số: <span id="quizScore" class="text-amber-300">0</span> / 5
+            </div>
+            <button id="btnResetQuiz" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:from-cyan-300 hover:to-teal-300 text-xs font-extrabold transition-colors">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="space-y-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-indigo-100 bg-white/90 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <div>
+        <strong class="text-indigo-900">Website Học Tập Sinh Học Di Truyền</strong> · Bài học: Sinh học tế bào — Chủ đề: Quá trình PCR.
+      </div>
+      <div>
+        Hình ảnh thực tế từ <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer" class="text-fuchsia-700 font-semibold hover:underline">Wikimedia Commons</a> · Video từ <a href="https://www.youtube.com/watch?v=7DAuVpLDJE0" target="_blank" rel="noopener noreferrer" class="text-cyan-700 font-semibold hover:underline">YouTube</a>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Real Images -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <button id="closeLightboxBtn" type="button" aria-label="Đóng ảnh phóng to" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="bg-slate-100 flex items-center justify-center p-4 max-h-[70vh] overflow-auto">
+        <img id="lightboxImg" src="" alt="" class="max-h-[65vh] max-w-full object-contain rounded-lg" />
+      </div>
+      <div class="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-1">
+        <p id="lightboxCaption" class="text-sm font-bold text-slate-900"></p>
+        <p id="lightboxCredit" class="text-xs text-slate-500"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS
+    // =========================================================================
+    const VIDEOS = [
+      {
+        id: '7DAuVpLDJE0',
+        title: 'Xét nghiệm PCR là gì? PCR được thực hiện như thế nào? | Thư Viện Nhỏ',
+        meta: 'Thời lượng: 5:23 · Kênh: Thư Viện Nhỏ (Tiếng Việt)',
+        thumb: 'https://i.ytimg.com/vi/7DAuVpLDJE0/maxresdefault.jpg',
+        watchUrl: 'https://www.youtube.com/watch?v=7DAuVpLDJE0',
+        embedUrl: 'https://www.youtube.com/embed/7DAuVpLDJE0?autoplay=1&rel=0'
+      },
+      {
+        id: 'iQsu3Kz9NYo',
+        title: 'PCR - Polymerase Chain Reaction (Mô phỏng 3D phân tử - IQOG-CSIC)',
+        meta: 'Thời lượng: 3:56 · Kênh: CanalDivulgación (IQOG-CSIC)',
+        thumb: 'https://i.ytimg.com/vi/iQsu3Kz9NYo/maxresdefault.jpg',
+        watchUrl: 'https://www.youtube.com/watch?v=iQsu3Kz9NYo',
+        embedUrl: 'https://www.youtube.com/embed/iQsu3Kz9NYo?autoplay=1&rel=0'
+      }
+    ];
+
+    const COMPONENTS = [
+      {
+        title: '1. DNA khuôn (Template DNA)',
+        role: 'Chứa đoạn trình tự gen mục tiêu cần khuếch đại.',
+        detail: 'Chỉ cần một lượng cực nhỏ (thậm chí vài phân tử DNA tách chiết từ tế bào, máu, dịch tỵ hầu hoặc mô sinh học) để làm bản mẫu cho toàn bộ phản ứng.'
+      },
+      {
+        title: '2. Cặp mồi (Forward & Reverse Primers)',
+        role: 'Xác định chính xác điểm bắt đầu và điểm kết thúc của vùng DNA cần nhân bản.',
+        detail: 'Là các đoạn oligonucleotide mạch đơn tổng hợp nhân tạo dài khoảng 18–30 nucleotide, gắn bổ sung đặc hiệu vào hai đầu mạch khuôn, cung cấp đầu 3\'-OH tự do cho enzyme.'
+      },
+      {
+        title: '3. Enzyme Taq DNA Polymerase',
+        role: 'Xúc tác tổng hợp mạch DNA mới bổ sung với mạch khuôn theo chiều 5\' → 3\'.',
+        detail: 'Phân lập từ vi khuẩn ưa nhiệt Thermus aquaticus. Nhờ tính chịu nhiệt vượt trội, enzyme không bị phá hủy ở bước biến tính 95°C và hoạt động tối ưu tại 72°C.'
+      },
+      {
+        title: '4. Các Nucleotide tự do (dNTPs)',
+        role: 'Nguồn nguyên liệu xây dựng nên các mạch DNA mới.',
+        detail: 'Bao gồm 4 loại deoxynucleotide triphosphate: dATP (A), dTTP (T), dGTP (G) và dCTP (C) với nồng độ cân bằng (thường 200 µM mỗi loại).'
+      },
+      {
+        title: '5. Dung dịch đệm (Buffer) & Ion Mg²⁺',
+        role: 'Duy trì độ pH ổn định và đóng vai trò đồng yếu tố (cofactor) cho enzyme.',
+        detail: 'Ion Mg²⁺ (từ MgCl₂ nồng độ 1,5–2,5 mM) đặc biệt cần thiết giúp ổn định cấu trúc của Taq Polymerase và hỗ trợ quá trình gắn mồi chính xác.'
+      }
+    ];
+
+    const PCR_STEPS = [
+      {
+        badge: 'GIAI ĐOẠN 1 / 3 · BIẾN TÍNH',
+        badgeClass: 'bg-rose-500/25 text-rose-200 border-rose-400/40',
+        tempPill: '94–95°C · 15–30 giây',
+        statusText: '🔥 Nhiệt độ cao 95°C phá vỡ liên kết hydro — Tách thành 2 mạch đơn (ssDNA)',
+        statusColor: '#fda4af',
+        desc: '<strong class="text-rose-300">Bước 1 — Biến tính (Denaturation):</strong> Hỗn hợp phản ứng được đun nóng lên 94–95°C. Năng lượng nhiệt làm đứt gãy toàn bộ liên kết hydro giữa hai mạch DNA khuôn (A=T, G≡C), tách phân tử DNA mạch kép ban đầu thành 2 mạch đơn riêng biệt.'
+      },
+      {
+        badge: 'GIAI ĐOẠN 2 / 3 · GẮN MỒI',
+        badgeClass: 'bg-cyan-500/25 text-cyan-200 border-cyan-400/40',
+        tempPill: '50–65°C · 20–40 giây',
+        statusText: '🧲 Hạ nhiệt 55–65°C — Mồi xuôi & mồi ngược gắn đặc hiệu vào mạch khuôn',
+        statusColor: '#67e8f9',
+        desc: '<strong class="text-cyan-300">Bước 2 — Gắn mồi / Ủ (Annealing):</strong> Máy luân nhiệt hạ xuống 50–65°C (phụ thuộc nhiệt độ nóng chảy Tm của mồi). Hai đoạn mồi xuôi và ngược tìm đến và liên kết bổ sung chính xác vào hai đầu trình tự mục tiêu trên từng mạch đơn.'
+      },
+      {
+        badge: 'GIAI ĐOẠN 3 / 3 · KÉO DÀI',
+        badgeClass: 'bg-emerald-500/25 text-emerald-200 border-emerald-400/40',
+        tempPill: '72°C · 30–60 giây / 1 kb',
+        statusText: '⚡ Nhiệt độ 72°C — Taq Polymerase kéo dài mạch mới theo chiều 5\' → 3\'',
+        statusColor: '#6ee7b7',
+        desc: '<strong class="text-emerald-300">Bước 3 — Kéo dài (Extension):</strong> Nhiệt độ được nâng lên 72°C — mức tối ưu cho Taq Polymerase. Enzyme bám vào đầu 3\'-OH của mồi và liên tục lắp ghép các dNTPs bổ sung để tạo thành 2 phân tử DNA mạch kép hoàn chỉnh.'
+      }
+    ];
+
+    const VARIANTS = {
+      classic: {
+        title: 'PCR Cổ điển (Conventional PCR)',
+        mech: 'Khuếch đại đoạn DNA khuôn qua 25–40 chu kỳ luân nhiệt trong máy PCR tiêu chuẩn.',
+        consequence: 'Chỉ cho biết kết quả định tính (có hay không có đoạn gen đích) sau khi kết thúc toàn bộ chu trình và phải chạy thêm bước điện di gel agarose.',
+        example: 'Nhân bản gen mục tiêu trong phòng thí nghiệm sinh học để tách dòng gen hoặc kiểm tra sự tồn tại của gen GMO.'
+      },
+      rtpcr: {
+        title: 'RT-PCR (Reverse Transcription PCR — Phiên mã ngược)',
+        mech: 'Bổ sung enzyme Reverse Transcriptase trước chu trình nhiệt để phiên mã ngược phân tử RNA thành DNA bổ sung (cDNA), sau đó mới khuếch đại PCR.',
+        consequence: 'Mở rộng phạm vi phát hiện sang các tác nhân có bộ gen RNA (vốn không thể khuếch đại trực tiếp bằng Taq DNA Polymerase).',
+        example: 'Xét nghiệm chẩn đoán virus SARS-CoV-2 (COVID-19), virus cúm Influenza, HIV và virus viêm gan C (HCV).'
+      },
+      qpcr: {
+        title: 'Real-time PCR (qPCR — PCR định lượng thời gian thực)',
+        mech: 'Gắn hệ thống cảm biến quang học đo tín hiệu huỳnh quang phát ra sau mỗi chu kỳ khuếch đại ngay trong ống đóng kín.',
+        consequence: 'Đo được chính xác số lượng bản sao DNA/tải lượng virus theo thời gian thực, loại bỏ bước điện di gel và giảm mạnh nguy cơ ngoại nhiễm.',
+        example: 'Đo tải lượng virus HIV/viêm gan B theo dõi đáp ứng điều trị, kết hợp RT-qPCR chẩn đoán COVID-19 chuẩn xác nhất.'
+      },
+      arms: {
+        title: 'ARMS-PCR (Khuếch đại đặc hiệu alen phát hiện đột biến điểm)',
+        mech: 'Tận dụng đặc tính Taq Polymerase thiếu hoạt tính sửa sai 3\'→5\': thiết kế đầu 3\' của mồi khớp đúng vị trí nucleotide đột biến.',
+        consequence: 'Nếu mẫu DNA không mang đột biến (bắt cặp sai ở đầu 3\'), phản ứng kéo dài bị dừng lại hoàn toàn — giúp phân biệt chính xác từng đột biến đơn (SNP).',
+        example: 'Chẩn đoán đột biến gen ung thư (EGFR, KRAS, BRAF) trong y học cá thể hóa và sàng lọc bệnh di truyền đơn gen.'
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: 'Câu 1: Ai là nhà khoa học phát minh ra kỹ thuật PCR vào năm 1983 và nhận Giải Nobel Hóa học năm 1993?',
+        options: ['James Watson', 'Kary Mullis', 'Gregor Mendel', 'Francis Crick'],
+        answer: 1,
+        explain: 'Kary Mullis đã đưa ra ý tưởng kỹ thuật PCR vào năm 1983 tại Cetus Corporation và được trao Giải Nobel Hóa học năm 1993.'
+      },
+      {
+        q: 'Câu 2: Trong 1 chu kỳ PCR, thứ tự đúng của 3 bước luân nhiệt là gì?',
+        options: [
+          'Gắn mồi → Biến tính → Kéo dài',
+          'Biến tính → Kéo dài → Gắn mồi',
+          'Biến tính → Gắn mồi → Kéo dài',
+          'Kéo dài → Gắn mồi → Biến tính'
+        ],
+        answer: 2,
+        explain: 'Một chu kỳ PCR luôn theo trình tự: Bước 1 Biến tính (~95°C) → Bước 2 Gắn mồi (50–65°C) → Bước 3 Kéo dài (~72°C).'
+      },
+      {
+        q: 'Câu 3: Vì sao enzyme Taq Polymerase (từ vi khuẩn Thermus aquaticus) lại đặc biệt quan trọng trong PCR?',
+        options: [
+          'Vì có khả năng chịu nhiệt cao, không bị biến tính ở 95°C',
+          'Vì có thể tự tách mạch kép DNA mà không cần nhiệt độ',
+          'Vì có thể tổng hợp DNA mà không cần cặp mồi',
+          'Vì chỉ hoạt động ở nhiệt độ phòng 25°C'
+        ],
+        answer: 0,
+        explain: 'Taq Polymerase chịu được nhiệt độ biến tính 94–95°C lặp lại nhiều chu kỳ mà không bị bất hoạt, giúp tự động hóa hoàn toàn quy trình PCR.'
+      },
+      {
+        q: 'Câu 4: Xuất phát từ 1 phân tử DNA khuôn ban đầu, sau 10 chu kỳ PCR lý tưởng sẽ tạo ra bao nhiêu bản sao?',
+        options: ['20 bản sao', '100 bản sao', '512 bản sao', '1.024 bản sao'],
+        answer: 3,
+        explain: 'Áp dụng công thức N = N₀ × 2ⁿ = 1 × 2¹⁰ = 1.024 bản sao DNA.'
+      },
+      {
+        q: 'Câu 5: Để phát hiện virus mang vật chất di truyền là RNA (như SARS-CoV-2), người ta sử dụng biến thể nào?',
+        options: ['PCR cổ điển', 'RT-PCR (Phiên mã ngược)', 'Điện di gel đơn thuần', 'Chỉ cần bước biến tính'],
+        answer: 1,
+        explain: 'RT-PCR dùng enzyme phiên mã ngược chuyển RNA virus thành cDNA trước khi khuếch đại bằng PCR.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & UI CONTROLLERS
+    // =========================================================================
+    let activeVideoIdx = 0;
+    let simStep = 0;
+    let autoCycleTimer = null;
+    let thermalChart = null;
+    let ampChart = null;
+    let ampScaleType = 'linear';
+    let quizUserAnswers = new Array(QUIZ_DATA.length).fill(null);
+
+    // --- Mobile Nav Toggle ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // --- Video Player 1 (Part 1) Dual Mode ---
+    function loadVideoPoster(idx) {
+      activeVideoIdx = idx;
+      const v = VIDEOS[idx];
+      document.getElementById('videoThumbImg').src = v.thumb;
+      document.getElementById('videoOverlayTitle').textContent = v.title;
+      document.getElementById('videoMetaText').textContent = v.meta;
+      document.getElementById('btnOpenYoutubeOverlay').href = v.watchUrl;
+      document.getElementById('btnOpenYoutubeBar').href = v.watchUrl;
+
+      stopInlineVideo();
+
+      document.querySelectorAll('.video-tab').forEach((btn) => {
+        const isSelected = Number(btn.dataset.videoIdx) === idx;
+        btn.className = isSelected
+          ? 'video-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-cyan-400 to-blue-400 text-slate-950 transition-colors'
+          : 'video-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors';
+      });
+    }
+
+    function playInlineVideo() {
+      const v = VIDEOS[activeVideoIdx];
+      document.getElementById('videoPosterMode').classList.add('hidden');
+      document.getElementById('videoIframeMode').classList.remove('hidden');
+      document.getElementById('btnStopInline').classList.remove('hidden');
+      document.getElementById('youtubeIframe').src = v.embedUrl;
+    }
+
+    function stopInlineVideo() {
+      document.getElementById('youtubeIframe').src = '';
+      document.getElementById('videoIframeMode').classList.add('hidden');
+      document.getElementById('videoPosterMode').classList.remove('hidden');
+      document.getElementById('btnStopInline').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.video-tab').forEach((btn) => {
+      btn.addEventListener('click', () => loadVideoPoster(Number(btn.dataset.videoIdx)));
+    });
+    document.getElementById('bigPlayInlineBtn').addEventListener('click', playInlineVideo);
+    document.getElementById('btnPlayOnWeb').addEventListener('click', playInlineVideo);
+    document.getElementById('btnStopInline').addEventListener('click', stopInlineVideo);
+
+    // --- Video Player 2 (Part 2) Dual Mode ---
+    function playVideo2Inline() {
+      document.getElementById('video2PosterMode').classList.add('hidden');
+      document.getElementById('video2IframeMode').classList.remove('hidden');
+      document.getElementById('btnStopVideo2').classList.remove('hidden');
+      document.getElementById('youtubeIframe2').src = 'https://www.youtube.com/embed/FFcFvDAnG84?autoplay=1&rel=0';
+    }
+    function stopVideo2Inline() {
+      document.getElementById('youtubeIframe2').src = '';
+      document.getElementById('video2IframeMode').classList.add('hidden');
+      document.getElementById('video2PosterMode').classList.remove('hidden');
+      document.getElementById('btnStopVideo2').classList.add('hidden');
+    }
+    document.getElementById('btnPlayVideo2Big').addEventListener('click', playVideo2Inline);
+    document.getElementById('btnPlayVideo2Inline').addEventListener('click', playVideo2Inline);
+    document.getElementById('btnStopVideo2').addEventListener('click', stopVideo2Inline);
+
+    // --- 5 Components Selector ---
+    function renderComponent(idx) {
+      const c = COMPONENTS[idx];
+      const box = document.getElementById('componentDetail');
+      box.innerHTML = `
+        <div class="font-extrabold text-indigo-950 mb-1">${c.title}</div>
+        <div class="text-xs font-bold text-fuchsia-700 mb-1.5">Vai trò: ${c.role}</div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.detail}</p>
+      `;
+      document.querySelectorAll('.comp-btn').forEach((b) => {
+        const active = Number(b.dataset.comp) === idx;
+        b.className = active
+          ? 'comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-sm transition-colors'
+          : 'comp-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors';
+      });
+    }
+    document.querySelectorAll('.comp-btn').forEach((b) => {
+      b.addEventListener('click', () => renderComponent(Number(b.dataset.comp)));
+    });
+
+    // --- PCR Thermal Cycler Simulator ---
+    function initThermalChart() {
+      const ctx = document.getElementById('thermalChart').getContext('2d');
+      thermalChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Bắt đầu', 'Biến tính (95°C)', 'Gắn mồi (58°C)', 'Kéo dài (72°C)', 'Chu kỳ kế'],
+          datasets: [{
+            label: 'Nhiệt độ (°C)',
+            data: [95, 95, 58, 72, 95],
+            borderColor: '#f472b6',
+            backgroundColor: 'rgba(244, 114, 182, 0.18)',
+            fill: true,
+            tension: 0.25,
+            borderWidth: 3,
+            pointRadius: [4, 10, 5, 5, 4],
+            pointBackgroundColor: ['#94a3b8', '#f43f5e', '#22d3ee', '#34d399', '#94a3b8'],
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (item) => `Nhiệt độ: ${item.parsed.y}°C`
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 40,
+              max: 105,
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { color: '#cbd5e1', callback: (v) => v + '°C' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#e2e8f0', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setSimStep(stepIdx) {
+      simStep = stepIdx;
+      const data = PCR_STEPS[stepIdx];
+
+      const badge = document.getElementById('simBadge');
+      badge.textContent = data.badge;
+      badge.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold border ${data.badgeClass}`;
+      document.getElementById('simTempPill').textContent = data.tempPill;
+      document.getElementById('simStepDesc').innerHTML = data.desc;
+
+      const statusLabel = document.getElementById('svgStatusLabel');
+      statusLabel.textContent = data.statusText;
+      statusLabel.setAttribute('fill', data.statusColor);
+
+      const hBonds = document.getElementById('svgHBonds');
+      const topStrand = document.getElementById('svgTopStrand');
+      const botStrand = document.getElementById('svgBotStrand');
+      const primerTop = document.getElementById('svgPrimerTop');
+      const primerBot = document.getElementById('svgPrimerBot');
+      const extension = document.getElementById('svgExtension');
+
+      if (stepIdx === 0) {
+        hBonds.setAttribute('opacity', '0.12');
+        topStrand.setAttribute('transform', 'translate(0, -22)');
+        botStrand.setAttribute('transform', 'translate(0, 22)');
+        primerTop.setAttribute('opacity', '0');
+        primerBot.setAttribute('opacity', '0');
+        extension.setAttribute('opacity', '0');
+      } else if (stepIdx === 1) {
+        hBonds.setAttribute('opacity', '0');
+        topStrand.setAttribute('transform', 'translate(0, -14)');
+        botStrand.setAttribute('transform', 'translate(0, 14)');
+        primerTop.setAttribute('opacity', '1');
+        primerBot.setAttribute('opacity', '1');
+        extension.setAttribute('opacity', '0');
+      } else {
+        hBonds.setAttribute('opacity', '0');
+        topStrand.setAttribute('transform', 'translate(0, -14)');
+        botStrand.setAttribute('transform', 'translate(0, 14)');
+        primerTop.setAttribute('opacity', '1');
+        primerBot.setAttribute('opacity', '1');
+        extension.setAttribute('opacity', '1');
+      }
+
+      const btnColors = [
+        'bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/30',
+        'bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-lg shadow-cyan-500/30',
+        'bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 shadow-lg shadow-emerald-500/30'
+      ];
+      document.querySelectorAll('.step-btn').forEach((b) => {
+        const idx = Number(b.dataset.step);
+        b.className = idx === stepIdx
+          ? `step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${btnColors[idx]}`
+          : 'step-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
+      });
+
+      if (thermalChart) {
+        const radii = [4, 5, 5, 5, 4];
+        radii[stepIdx + 1] = 10;
+        thermalChart.data.datasets[0].pointRadius = radii;
+        thermalChart.update();
+      }
+    }
+
+    document.querySelectorAll('.step-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        stopAutoCycle();
+        setSimStep(Number(b.dataset.step));
+      });
+    });
+
+    function stopAutoCycle() {
+      if (autoCycleTimer) {
+        clearInterval(autoCycleTimer);
+        autoCycleTimer = null;
+        document.getElementById('btnAutoCycle').innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>Tự động chạy chu trình</span>';
+        lucide.createIcons();
+      }
+    }
+
+    document.getElementById('btnAutoCycle').addEventListener('click', () => {
+      if (autoCycleTimer) {
+        stopAutoCycle();
+      } else {
+        document.getElementById('btnAutoCycle').innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng mô phỏng</span>';
+        lucide.createIcons();
+        setSimStep((simStep + 1) % 3);
+        autoCycleTimer = setInterval(() => {
+          setSimStep((simStep + 1) % 3);
+        }, 2600);
+      }
+    });
+
+    // --- Exponential Calculator & Chart ---
+    function formatVN(num) {
+      return Math.round(num).toLocaleString('vi-VN');
+    }
+
+    function formatShortVN(num) {
+      if (num >= 1e12) return `Xấp xỉ ${(num / 1e12).toFixed(2).replace('.', ',')} nghìn tỷ bản sao DNA!`;
+      if (num >= 1e9) return `Xấp xỉ ${(num / 1e9).toFixed(2).replace('.', ',')} tỷ bản sao DNA!`;
+      if (num >= 1e6) return `Xấp xỉ ${(num / 1e6).toFixed(2).replace('.', ',')} triệu bản sao DNA!`;
+      if (num >= 1e3) return `Xấp xỉ ${(num / 1e3).toFixed(1).replace('.', ',')} nghìn bản sao DNA.`;
+      return `Tạo thành ${formatVN(num)} bản sao DNA.`;
+    }
+
+    function updateCalculator() {
+      const n0 = Number(document.getElementById('sliderN0').value);
+      const cycles = Number(document.getElementById('sliderCycles').value);
+      const total = n0 * Math.pow(2, cycles);
+
+      document.getElementById('valN0').textContent = `${n0} bản sao`;
+      document.getElementById('valCycles').textContent = `${cycles} chu kỳ`;
+      document.getElementById('totalCopiesOut').textContent = formatVN(total);
+      document.getElementById('totalCopiesShort').textContent = formatShortVN(total);
+
+      const labels = [];
+      const values = [];
+      for (let i = 0; i <= cycles; i++) {
+        labels.push(`C${i}`);
+        values.push(n0 * Math.pow(2, i));
+      }
+
+      if (!ampChart) {
+        const ctx = document.getElementById('ampChart').getContext('2d');
+        ampChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Số bản sao DNA',
+              data: values,
+              borderColor: '#7c3aed',
+              backgroundColor: 'rgba(124, 58, 237, 0.16)',
+              fill: true,
+              tension: 0.3,
+              borderWidth: 3,
+              pointRadius: 2.5,
+              pointBackgroundColor: '#ec4899'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (item) => `Số bản sao: ${formatVN(item.parsed.y)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                type: ampScaleType,
+                grid: { color: '#e2e8f0' },
+                ticks: {
+                  color: '#475569',
+                  callback: (val) => {
+                    if (val >= 1e9) return (val / 1e9).toFixed(0) + ' tỷ';
+                    if (val >= 1e6) return (val / 1e6).toFixed(0) + ' tr';
+                    if (val >= 1e3) return (val / 1e3).toFixed(0) + 'k';
+                    return val;
+                  }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { maxTicksLimit: 10, color: '#64748b' }
+              }
+            }
+          }
+        });
+      } else {
+        ampChart.data.labels = labels;
+        ampChart.data.datasets[0].data = values;
+        ampChart.options.scales.y.type = ampScaleType;
+        ampChart.update();
+      }
+    }
+
+    document.getElementById('sliderN0').addEventListener('input', updateCalculator);
+    document.getElementById('sliderCycles').addEventListener('input', updateCalculator);
+    document.getElementById('scaleLinearBtn').addEventListener('click', () => {
+      ampScaleType = 'linear';
+      document.getElementById('scaleLinearBtn').className = 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm transition-all';
+      document.getElementById('scaleLogBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      updateCalculator();
+    });
+    document.getElementById('scaleLogBtn').addEventListener('click', () => {
+      ampScaleType = 'logarithmic';
+      document.getElementById('scaleLogBtn').className = 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm transition-all';
+      document.getElementById('scaleLinearBtn').className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      updateCalculator();
+    });
+
+    // --- PCR Variants Tabs (Mechanism => Consequence => Example) ---
+    function renderVariant(key) {
+      const v = VARIANTS[key];
+      document.getElementById('variantContent').innerHTML = `
+        <h4 class="font-extrabold text-purple-950 text-base mb-3">${v.title}</h4>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-white border border-indigo-200 p-3.5 shadow-sm">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1.5">1. Cơ chế</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${v.mech}</p>
+          </div>
+          <div class="rounded-xl bg-white border border-fuchsia-200 p-3.5 shadow-sm">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-700 bg-fuchsia-50 px-2.5 py-0.5 rounded-full mb-1.5">⇒ 2. Hậu quả / Hệ quả</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${v.consequence}</p>
+          </div>
+          <div class="rounded-xl bg-white border border-emerald-200 p-3.5 shadow-sm">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full mb-1.5">3. Ví dụ thực tế</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${v.example}</p>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.var-btn').forEach((b) => {
+        const active = b.dataset.var === key;
+        b.className = active
+          ? 'var-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm transition-colors'
+          : 'var-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 transition-colors';
+      });
+    }
+    document.querySelectorAll('.var-btn').forEach((b) => {
+      b.addEventListener('click', () => renderVariant(b.dataset.var));
+    });
+
+    // --- Lightbox Modal ---
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCredit = document.getElementById('lightboxCredit');
+
+    document.querySelectorAll('.lightbox-trigger').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.dataset.caption || img.alt;
+        lightboxCredit.textContent = img.dataset.credit || '';
+        lightboxModal.classList.remove('hidden');
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+    }
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // --- Interactive Quiz ---
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      let score = 0;
+
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const chosen = quizUserAnswers[qIdx];
+        const answered = chosen !== null;
+        if (answered && chosen === item.answer) score++;
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          let cls = 'bg-white/10 hover:bg-white/20 border-white/15 text-slate-100';
+          if (answered) {
+            if (oIdx === item.answer) {
+              cls = 'bg-emerald-500/30 border-emerald-300 text-emerald-100 font-bold';
+            } else if (oIdx === chosen && chosen !== item.answer) {
+              cls = 'bg-rose-500/30 border-rose-300 text-rose-100';
+            } else {
+              cls = 'bg-white/5 border-white/10 text-slate-400';
+            }
+          }
+          return `
+            <button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition-all ${cls}" ${answered ? 'disabled' : ''}>
+              <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = answered
+          ? `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${chosen === item.answer ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-100 border border-rose-400/40'}">
+               <strong>${chosen === item.answer ? 'Chính xác!' : 'Chưa đúng.'}</strong> ${item.explain}
+             </div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl bg-slate-950/45 border border-white/15 p-5 backdrop-blur-sm">
+            <p class="font-bold text-sm sm:text-base text-white mb-3">${item.q}</p>
+            <div class="grid sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quizScore').textContent = score;
+
+      container.querySelectorAll('.quiz-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          if (quizUserAnswers[qIdx] === null) {
+            quizUserAnswers[qIdx] = oIdx;
+            renderQuiz();
+          }
+        });
+      });
+    }
+
+    document.getElementById('btnResetQuiz').addEventListener('click', () => {
+      quizUserAnswers = new Array(QUIZ_DATA.length).fill(null);
+      renderQuiz();
+    });
+
+    // =========================================================================
+    // 3. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderComponent(0);
+      initThermalChart();
+      setSimStep(0);
+      updateCalculator();
+      renderVariant('classic');
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
